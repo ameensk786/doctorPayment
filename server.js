@@ -1,9 +1,3 @@
-
-const dns = require("dns");
-
-// Use Google DNS for MongoDB SRV lookup
-dns.setServers(["8.8.8.8", "8.8.4.4"]);
-
 require("dotenv").config();
 
 const express = require("express");
@@ -16,7 +10,7 @@ app.use(cors());
 app.use(express.json());
 
 app.get("/", (req, res) => {
-  res.status(200).json({
+  res.json({
     success: true,
     message: "Doctor Payment Tracker API is running",
   });
@@ -26,16 +20,14 @@ const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
   try {
-    console.log("Mongo URI available:", Boolean(process.env.MONGO_URI));
-
     await connectDB();
 
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
     });
   } catch (error) {
-    console.error("Server startup failed:", error.message);
-    process.exit(1);
+    console.log("Server startup failed:", error.message);
   }
 };
+
 startServer();
